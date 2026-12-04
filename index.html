@@ -3,64 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Museo de Inventos Inútiles 🛠️</title>
+    <title>Museo de Inventos Inútiles</title>
+    <!-- Tipografías modernas de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
+    <header class="hero">
+        <div class="hero-top">
+            <span class="badge-museo">COLECCIÓN OFICIAL • <span id="contador-inventos">4</span> PIEZAS</span>
+            <button id="btn-tema" class="btn-icon" title="Cambiar tema" aria-label="Cambiar tema">🌙</button>
+        </div>
         <h1>Museo de Inventos Inútiles</h1>
-        <p>Las ideas más estúpidas que alguien pensó que eran buenas</p>
+        <p class="subtitulo">Las ideas más estúpidas que alguien pensó que eran buenas</p>
+        
+        <div class="hero-actions">
+            <button id="btn-abrir-modal" class="btn btn-primary">+ Agregar mi invento inútil</button>
+            <button id="btn-aleatorio" class="btn btn-secondary">Invento al azar</button>
+        </div>
     </header>
 
-    <div class="container">
-        <h2>Exhibición Permanente</h2>
+    <main class="container">
+        <!-- Barra de herramientas: Buscador y Filtros -->
+        <section class="controles" aria-label="Filtros de exhibición">
+            <div class="search-box">
+                <input type="text" id="buscador" placeholder="Buscar invento (ej. plátano, café, piedra)...">
+            </div>
+            <div class="filtros">
+                <button class="filtro-btn active" data-filtro="todos">Todos</button>
+                <button class="filtro-btn" data-filtro="legendario">Legendarios (+90%)</button>
+                <button class="filtro-btn" data-filtro="moderado">Casi útiles (&lt;90%)</button>
+            </div>
+        </section>
+
+        <h2 class="section-title">Exhibición Permanente</h2>
         
-        <div class="grid">
-            
-            <div class="card">
-                <img src="https://i.pinimg.com/736x/07/f5/dd/07f5dd84a04ccfdd9c05ff20f53ab73b.jpg" alt="Rebanador de plátanos">
-                <h3>Rebanador de Plátanos</h3>
-                <p>Se creó para cortar plátanos más rápido. Como tomar sopa con tenedor, gran invento, crack</p>
-                <div class="nivel">Inutilidad: 95%</div>
-            </div>
+        <!-- Contenedor dinámico de tarjetas -->
+        <div class="grid" id="grid-inventos"></div>
 
-            <div class="card">
-                <img src="https://i.pinimg.com/736x/59/17/b7/5917b7885b69a714e034a4c6d3668465.jpg" alt="Manta con mangas">
-                <h3>Snuggie - Manta con Mangas</h3>
-                <p>Para no tener frío mientras usas las manos. Básicamente una bata al revés, no se quien lo necesita pero boeeeee</p>
-                <div class="nivel">Inutilidad: 88%</div>
-            </div>
-
-            <div class="card">
-                <img src="https://i.pinimg.com/736x/64/a8/83/64a883de713c448a7a3a85b9c8ff841a.jpg" alt="Piedra Mascota">
-                <h3>Piedra Mascota (Pet Rock)</h3>
-                <p>Una piedra que vendieron como mascota en los años 70, Básicamente igual de inútil que un jugador de LOL</p>
-                <div class="nivel">Inutilidad: 99%</div>
-            </div>
-
-            <div class="card">
-                <img src="https://i.pinimg.com/736x/cb/db/8e/cbdb8eb1db569fd60cd332b57bcff320.jpg" alt="Calentador de taza USB">
-                <h3>Calentador de Taza USB</h3>
-                <p>Para mantener caliente tu café, conectado a la computadora Porque claramente tu vida es tan dura que no puedes ir a la cocina.</p>
-                <div class="nivel">Inutilidad: 70%</div>
-            </div>
-
+        <!-- Mensaje cuando no hay resultados -->
+        <div id="sin-resultados" class="empty-state oculto">
+            <p>No encontramos ningún invento tan inútil con ese filtro.</p>
         </div>
 
-        <div class="cta-box">
-            <p class="frase">
-                "Si sirve para algo no pertenece a este museo"
-            </p>
-            <a href="#" class="btn">Quiero agregar mi invento inutil o algo asi</a>
+        <section class="cta-box">
+            <p class="frase">"Si sirve para algo, no pertenece a este museo"</p>
+            <button id="btn-abrir-modal-2" class="btn btn-primary">Quiero agregar mi invento inútil o algo así</button>
+        </section>
+    </main>
+
+    <!-- Modal para agregar un nuevo invento -->
+    <div id="modal-invento" class="modal-overlay oculto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-titulo">Catalogar Nuevo Invento</h3>
+                <button id="btn-cerrar-modal" class="btn-close" aria-label="Cerrar">&times;</button>
+            </div>
+            <form id="form-invento">
+                <div class="form-group">
+                    <label for="nombre">Nombre del invento</label>
+                    <input type="text" id="nombre" required placeholder="Ej. Paraguas para zapatos">
+                </div>
+
+                <div class="form-group">
+                    <label for="imagen">URL de la imagen (opcional)</label>
+                    <input type="url" id="imagen" placeholder="https://ejemplo.com/foto.jpg">
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcion">¿Por qué es completamente innecesario?</label>
+                    <textarea id="descripcion" rows="3" required placeholder="Explica por qué nadie en la historia pidió esto..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="inutilidad">Nivel de Inutilidad: <strong id="valor-rango">85%</strong></label>
+                    <input type="range" id="inutilidad" min="50" max="100" value="85">
+                </div>
+
+                <button type="submit" class="btn btn-primary full-width">Publicar en el Museo</button>
+            </form>
         </div>
     </div>
 
+    <!-- Notificación flotante (Toast) -->
+    <div id="toast" class="toast oculto"></div>
+
     <footer>
-        <p>Mi primera página web</p>
-        <p>ADSO B</p>
-        <p>TalentoTech - Análisis y Desarrollo de Software</p>
+        <p><strong>Mi primera página web</strong> • ADSO B</p>
+        <p class="footer-sub">TalentoTech - Análisis y Desarrollo de Software</p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
